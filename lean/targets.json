@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001507-795F-PronkoFredkinSecondCentralCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 5$. In Pronko’s ordered and normalized Chevalley data for the $N$-site periodic Fredkin chain, suppose the central decomposition\n$$\np=S^z-\\sum_{i=1}^{\\lceil N/2\\rceil}\\alpha_i h_i\n$$\nof (4.3) is given. Must $\\alpha_2=N-1$ hold for every such $N$ and decomposition?",
+          "title": "Pronko’s second central coefficient conjecture for the periodic Fredkin chain",
+          "value": "The identity determines the second coefficient of the total-spin decomposition for both chain parities from the source’s Cartan normalization."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 5$。对于 $N$ 个格点的周期 Fredkin 链，采用 Pronko 的 Chevalley 生成元排序与归一化，并给定式 (4.3) 的中心分解\n$$\np=S^z-\\sum_{i=1}^{\\lceil N/2\\rceil}\\alpha_i h_i.\n$$\n对每个这样的 $N$ 及其分解，是否都有 $\\alpha_2=N-1$？",
+          "title": "Pronko 关于周期 Fredkin 链第二个中心分解系数的猜想",
+          "value": "该等式在原文的 Cartan 归一化下确定了奇数和偶数长度链的总自旋分解第二项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei G. Pronko"
+        ],
+        "locator": "§4.3, printed p. 11, paragraph beginning “Inspecting values of αₖ’s in Table 2”, second explicit coefficient claim, “α₂ = N − 1 for N ⩾ 5”. The ordering and normalization are in §4.2 and the decomposition is (4.3).",
+        "path": "README.md",
+        "prior_credit": "Pronko formulated the coefficient conjecture and reported α₂ = 4, 5, 6, 7, 8, 9 for N = 5, …, 10 in Table 2. The general coefficient argument in the implementation is a separate solution under the ordered Cartan and decomposition hypotheses.",
+        "revision": "667a534f5d2a4144b8d895db635f1eaada98b1fe",
+        "sha256": "ab256c40cd9690eb12f22009f46520e6a991b067da27bc3d11582d88a9f44d49"
+      },
+      "state": "preparing",
+      "target_digest": "017ee0da57c88ace446f6108e2c7db7f75e17819b32753bce6b5f16de364f910"
+    }
+  }
 }
