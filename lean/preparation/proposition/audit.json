@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Table 2 gives the matching values 4 through 9 for N = 5 through 10.",
+      "clause": "source-claim",
+      "conclusion": "The target conclusion is exactly α₂ = N − 1 after casting N to ℂ.",
+      "definitions": "The one-based coefficient α₂ is the Fin index 1 coefficient in the target.",
+      "dependencies": "Pronko, arXiv:2507.18291v2, §4.3, printed p. 11 and Table 2, printed p. 12.",
+      "hypotheses": "The source claim is attached to the central decomposition and ordered Chevalley data of §§4.2–4.3.",
+      "nonvacuity": "The source’s finite table exhibits the intended coefficient instances, while the target is conditional on the supplied data.",
+      "quantifiers": "The paper says α₂ = N − 1 for N ≥ 5, and the target quantifies over all natural N with 5 ≤ N.",
+      "scope_and_credit": "Pronko is credited for the conjecture. The universal conditional proof is credited separately to the implementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank is at least 3 because N ≥ 5.",
+      "clause": "central-decomposition",
+      "conclusion": "The target derives the second coefficient from the decomposition and Cartan action.",
+      "definitions": "The target’s spinZ is diagonal with eigenvalue upCount − N/2, matching the total Sz normalization on spin words.",
+      "dependencies": "Pronko §2.1 for Sz and §4.3 equation (4.3).",
+      "hypotheses": "The equality p = spinZ − Σ αᵢ hᵢ is an explicit target hypothesis.",
+      "nonvacuity": "The source gives the decomposition as a nontrivial central-element form and the target assumes one instance of it.",
+      "quantifiers": "The decomposition ranges over all rank-n Cartan generators and coefficients under the target assumptions.",
+      "scope_and_credit": "The decomposition is source material from Pronko. The proof does not claim the source had already proved the coefficient formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank-3 odd case and the rank-3 even case are included by the arithmetic lemmas in Solution.lean.",
+      "clause": "ordered-cartan-data",
+      "conclusion": "The proof uses the vector w with Aw equal to the second standard basis vector.",
+      "definitions": "The target’s cartan is indexed by zero-based Fin n rows and columns. Odd N uses the upper final double entry and even N the lower final double entry.",
+      "dependencies": "Pronko §4.2. The printed source writes the final B/C indices as N − 1,N and N,N − 1 even though the rank is n. Reading these as the rank indices n − 1,n is forced by the stated rank and the table values, and gives the ordering stated in the frozen manuscript.",
+      "hypotheses": "The root relation [hᵢ,eⱼ] = Aᵢⱼ eⱼ is assumed exactly with this cartan function.",
+      "nonvacuity": "The matrix is the finite Bₙ or Cₙ Cartan pattern specified by the manuscript and has the required second-column dual.",
+      "quantifiers": "For every row and column of the rank-n Cartan matrix the target uses the source’s adjacent entries and parity-dependent final double entry.",
+      "scope_and_credit": "The Cartan convention is inherited from Pronko. The rank-index correction is a documented interpretation of the source notation, not a change to the requested coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base pair k = 0 is handled directly by the two centrality hypotheses.",
+      "clause": "spin-grade-centrality",
+      "conclusion": "The proof derives the scalar column equations Σᵢ αᵢ Aᵢⱼ = 1 needed for the Cartan calculation.",
+      "definitions": "The pair recursion starts from the raising matrix and its transpose, and the bracket is matrix commutator.",
+      "dependencies": "The source relation [Sz, Σ±] = ±Σ± and recursive construction in §4.2. The formal proof supplies the matrix Jacobi and grade inductions.",
+      "hypotheses": "Centrality is assumed on the initial pair, while the common recursive definitions and Jacobi identity propagate it to every pair and hence every eᵢ.",
+      "nonvacuity": "The nonzero eᵢ hypotheses allow cancellation of the common matrix factor.",
+      "quantifiers": "The target quantifies over all coefficient rows and generators. The recursively defined pair exists at every natural index, and the generator sums use the first n pairs.",
+      "scope_and_credit": "The source motivates centrality. The grade propagation and coefficient argument are an independent formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 5 is the least odd case and N = 6 the least even case. Both reduce to rank 3.",
+      "clause": "range-and-parity",
+      "conclusion": "The odd branch gives 2 rank N − 2 = N − 1 and the even branch gives 2 rank N − 1 = N − 1.",
+      "definitions": "rank N = (N + 1) / 2 and Bool parity N % 2 == 1 implement ⌈N/2⌉ and odd/even selection.",
+      "dependencies": "Finite natural-number arithmetic in Mathlib and the source rank convention.",
+      "hypotheses": "The length proof supplies 5 ≤ N and the proof derives rank N ≥ 3.",
+      "nonvacuity": "Table 2 supplies source values in both parity classes beginning at N = 5 and N = 6.",
+      "quantifiers": "The target includes every N ≥ 5 and both parity classes.",
+      "scope_and_credit": "The range and parity bookkeeping follows the source. The formal all-N calculation is part of the implementation proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 5 the matrix has 32 rows and columns.",
+      "clause": "spin-space",
+      "conclusion": "The operators and their commutators act on the full basis.",
+      "definitions": "True labels spin up. The tensor factors determine matrix rows and columns. The diagonal total spin has eigenvalue upCount − N/2.",
+      "dependencies": "The full tensor basis and normalized Sᶻ in §2.1.",
+      "hypotheses": "The source uses the full complex tensor product with the two specified Pauli basis states.",
+      "nonvacuity": "Each site has two basis states and the matrix type contains nonzero operators.",
+      "quantifiers": "There are 2^N basis words indexed by all functions from Fin N to Bool.",
+      "scope_and_credit": "Andrei G. Pronko specifies the full tensor space and its spin-word basis in §2.1, printed p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank is 3 at both N = 5 and N = 6, so the generator expansions use these first three slots.",
+      "clause": "recursive-pair",
+      "conclusion": "Slot 0 gives Σ⁺ and Σ⁻. Slots 1 and 2 give Λ⁺ and Λ⁻, then Φ⁺ and Φ⁻.",
+      "definitions": "At a given pair of spin words exactly one product of local matrices can be nonzero. Each matching site selects identity and each flipped site selects its raising or lowering matrix. The constrained sum in (3.1) gives entry 1 exactly when the up count differs by the specified sign.",
+      "dependencies": "Equations (3.1) and (4.2) and the recursion in §4.2.",
+      "hypotheses": "The initial negative operator is the transpose of the positive one. The recursive commutator with the diagonal operator has opposite signs for the two components.",
+      "nonvacuity": "The base raising matrix has a unit entry between any two basis words connected by a single up flip.",
+      "quantifiers": "The recursion gives pairs for every natural k and the Chevalley search uses slots 0 through n − 1.",
+      "scope_and_credit": "Pronko defines the raising and lowering operators and their recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both rank-3 Cartan orientations are included.",
+      "clause": "chevalley-generators",
+      "conclusion": "The result holds for any supplied data satisfying these relations, and hence for the normalized Chevalley data in the paper.",
+      "definitions": "A common coefficient row absorbs the normalization factor ρᵢ in (4.2) and multiplies each matching pair of slots.",
+      "dependencies": "The Chevalley relations and (4.2) in §4.2.",
+      "hypotheses": "Every eᵢ is nonzero. The mixed brackets give hᵢ on the diagonal and vanish otherwise. The Cartan action on eⱼ fixes the normalization and ordering used for the coefficient.",
+      "nonvacuity": "The nonzero simple generators let the commutators yield scalar equations. Table 2 gives instances within the paper’s range of calculations.",
+      "quantifiers": "Each generator index has a row of n complex coefficients and the mixed bracket is specified for every ordered pair of indices.",
+      "scope_and_credit": "The coefficient implication needs the displayed subset of the Chevalley relations. Construction of the Chevalley family at all lengths belongs to the separate Lie-algebra question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06a06ce5345d57740b0f34de35ca13f6d30befdd636b33f782b906e9ef31a68b",
+  "repository": "lean4human/L4H-20261209-001507-795F-PronkoFredkinSecondCentralCoefficient",
+  "reviewer_operation": "site-review-YwfSdSB_FzZrTgoRSnODPPqC8Ql2K-Q1np3Oa0qbJxE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the original α₂ wording, the central decomposition (4.3), the ordered and normalized Chevalley assumptions from (4.2), the full N ≥ 5 quantifier, both parity cases of the Cartan final edge, and the exact Lean conclusion. The source PDF and TeX at arXiv:2507.18291v2 were checked directly. The paper reports α₂ = 4,5,6,7,8,9 for N = 5,…,10 in Table 2, and the frozen target generalizes that claim conditionally from the stated Cartan and centrality hypotheses.",
+  "source_digest": "ab256c40cd9690eb12f22009f46520e6a991b067da27bc3d11582d88a9f44d49",
+  "target_id": "proposition"
+}
