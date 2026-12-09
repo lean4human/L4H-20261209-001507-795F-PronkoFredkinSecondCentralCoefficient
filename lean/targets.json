@@ -24,6 +24,30 @@
           "value": "该等式在原文的 Cartan 归一化下确定了奇数和偶数长度链的总自旋分解第二项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest allowed N is 5, giving rank 3. The Lean weight calculation handles rank 3 directly. Odd and even N are both covered, with the final double Cartan entry in the corresponding orientation.",
+        "correspondence": {
+          "conclusion": "The target concludes that the coefficient at zero-based index 1, corresponding to α₂, equals the complex cast of N minus 1.",
+          "correspondence": "The one-based paper index α₂ is represented by Fin index 1. The natural rank (N + 1) / 2 equals ⌈N/2⌉, and the parity-dependent final Cartan double entries match the B/C formulas after reading the paper’s final-edge rank indices as n − 1,n.",
+          "definitions": "The manuscript defines Sz, the Chevalley generators and Cartan action in §§2.1, 4.2 and 4.3. The frozen target represents the full spin-word operator space by matrices and defines rank, spinZ, pair recursion and cartan explicitly.",
+          "hypotheses": "The target assumes N ≥ 5, common coefficients for paired recursive generators, nonzero positive generators, the [eᵢ,fⱼ] and [hᵢ,eⱼ] relations, the ordered Cartan matrix, the decomposition of p, and centrality on the initial raising and lowering pair.",
+          "reviewer": "site-review-YwfSdSB_FzZrTgoRSnODPPqC8Ql2K-Q1np3Oa0qbJxE",
+          "scope": "The second coefficient conjecture following Conjecture 4, conditional on the supplied ordered Chevalley data and central decomposition. The α₁ and α₃ claims and the existence of the Chevalley basis and the central element have separate conclusions.",
+          "source_statement": "Andrei G. Pronko, arXiv:2507.18291v2, §4.3, printed p. 11. The paragraph beginning “Inspecting values” proposes α₂ = N − 1 for N ≥ 5 in the decomposition of (4.3)."
+        },
+        "dependencies": "The source reading uses the fixed arXiv v2 PDF and TeX, §§2.1, 3.1, 4.2 and 4.3, plus Table 2. The Lean target is frozen at the supplied source revision and independently compiles with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. No fixed upstream theorem is used by this solution.",
+        "domains": "N is a natural number with 5 ≤ N. Operators are complex matrices on the finite type Fin N → Bool, coefficients and Cartan entries are complex, and all finite sums use the rank Fin ((N + 1) / 2).",
+        "evidence": {
+          "audit_sha256": "35448937e1ae3ea42395c26a756d3d7558577bd9cbb09a8189036ff888963db8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06a06ce5345d57740b0f34de35ca13f6d30befdd636b33f782b906e9ef31a68b"
+        },
+        "nonvacuity": "Table 2 gives concrete values at N = 5,…,10. For the general coefficient implication, nonzero positive generators permit scalar cancellation. Existence of the ordered Chevalley data and a nontrivial central element at every length is a separate question.",
+        "preparer": "site-publication-667a534f5d2a4144b8d895db635f1eaada98b1fe",
+        "reviewer": "site-review-YwfSdSB_FzZrTgoRSnODPPqC8Ql2K-Q1np3Oa0qbJxE",
+        "source_sha256": "ab256c40cd9690eb12f22009f46520e6a991b067da27bc3d11582d88a9f44d49",
+        "target_digest": "017ee0da57c88ace446f6108e2c7db7f75e17819b32753bce6b5f16de364f910"
+      },
       "source": {
         "authors": [
           "Andrei G. Pronko"
@@ -34,7 +58,7 @@
         "revision": "667a534f5d2a4144b8d895db635f1eaada98b1fe",
         "sha256": "ab256c40cd9690eb12f22009f46520e6a991b067da27bc3d11582d88a9f44d49"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "017ee0da57c88ace446f6108e2c7db7f75e17819b32753bce6b5f16de364f910"
     }
   }
